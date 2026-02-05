@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reconnaissance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8ff; --card:#ffffff; --muted:#5b6470; --accent:#3366ff; --accent-2:#254edb;
+      --success:#16a34a; --danger:#ef4444;
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{margin:0;background:linear-gradient(180deg,var(--bg) 0%, #eef3ff 100%);padding:28px;display:flex;justify-content:center;}
+    .app{width:100%;max-width:1100px;background:var(--card);border-radius:14px;padding:22px;box-shadow:0 12px 36px rgba(28,37,72,0.08);}
+    header h1{margin:0;font-size:22px;color:#0f1724}
+    header p{margin:6px 0 18px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .panel{background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid #e6eefc;padding:16px;border-radius:10px}
+    form .row{display:flex;gap:10px}
+    label{display:block;font-size:13px;color:#334155;margin-bottom:6px;font-weight:600}
+    input[type="text"], input[type="email"]{width:100%;padding:10px;border-radius:8px;border:1px solid #dfe7fb;background:#fbfdff;font-size:14px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;border:none;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(51,102,255,0.18)}
+    .btn.secondary{background:#f2f6ff;color:#163061;border:1px solid #d7e2ff;box-shadow:none}
+    .muted{color:var(--muted)}
+    .result-card{border-radius:10px;padding:12px;border:1px solid #eef3ff;background:linear-gradient(180deg,#ffffff,#fbfdff);margin-bottom:12px}
+    .flex{display:flex;gap:10px;align-items:center}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:#f1f5ff;color:#2342c7;border:1px solid rgba(35,66,199,0.08)}
+    /* EXIF area */
+    .exif-area{display:flex;flex-direction:column;gap:12px}
+    .image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:8px}
+    .thumb{border-radius:8px;border:1px solid #e9eefc;padding:8px;background:#fff;display:flex;flex-direction:column;gap:8px;align-items:center}
+    .thumb img{max-width:100%;height:90px;object-fit:contain;border-radius:6px;background:#fbfdff}
+    .thumb .meta{font-size:12px;color:var(--muted);text-align:center}
+    .thumb .actions{display:flex;gap:6px}
+    .small{font-size:12px;color:var(--muted)}
+    footer{margin-top:14px;font-size:13px;color:var(--muted)}
+    @media (max-width:1024px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+ <!-- Replace your entire <body> section with this updated version -->
+<body>
+  <div class="app">
+    <header>
+      <h1>Reconnaissance</h1>
+      <p class="muted">Enter details to simulate the Risk Dashboard and use the EXIF Remover to sanitize photos before sharing.</p>
+    </header>
+
+    <div class="grid">
+   
+      <div>
+        <div class="panel">
+          <form id="scannerForm">
+            <div class="row" style="margin-bottom:10px">
+              <div style="flex:1">
+                <label for="name">Full name</label>
+                <input id="name" type="text" placeholder="e.g. Shaurya Goel">
+              </div>
+              <div style="width:200px">
+                <label for="username">Username</label>
+                <input id="username" type="text" placeholder="e.g. shaurya99">
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="e.g. shaurya@example.com">
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">
+              <button class="btn" id="runBtn" type="button">Scan Now</button>
+              <button class="btn secondary" id="clearBtn" type="button">Clear</button>
+              <div class="small" id="status">Ready</div>
+            </div>
+          </form>
+
+          <div class="result-card" id="summaryCard" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="small">Risk dashboard summary</div>
+                <div id="summaryText" style="font-weight:700;margin-top:6px"></div>
+              </div>
+              <div class="tag" id="riskTag">—</div>
+            </div>
+          </div>
+
+          <div class="result-card" id="detailsCard" style="display:none">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="min-width:140px">
+                <div class="small">Public documents</div>
+                <div id="docCount" style="font-weight:700;font-size:18px">0</div>
+              </div>
+              <div style="min-width:140px">
+                <div class="small">Image matches</div>
+                <div id="imgCount" style="font-weight:700;font-size:18px">0</div>
+              </div>
+              <div style="min-width:140px">
+                <div class="small">Geotagged posts</div>
+                <div id="geoCount" style="font-weight:700;font-size:18px">0</div>
+              </div>
+              <div style="min-width:140px">
+                <div class="small">Username occurrences</div>
+                <div id="userCount" style="font-weight:700;font-size:18px">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+    
+        <div class="panel exif-area" style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">EXIF Remover</div>
+              <div style="font-weight:700">Upload photos to remove metadata</div>
+            </div>
+            <div class="small muted">Client-side only</div>
+          </div>
+
+          <div style="margin-top:8px">
+            <input id="fileInput" type="file" accept="image/*" multiple>
+            <div class="small" style="margin-top:6px">
+              Select one or more images (JPG/PNG). The tool will produce sanitized downloads (metadata removed).
+            </div>
+          </div>
+
+          <div class="image-grid" id="thumbGrid" aria-live="polite" style="margin-top:12px"></div>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" id="stripAllBtn">Strip & Download All</button>
+            <button class="btn secondary" id="clearImagesBtn">Clear Images</button>
+          </div>
+
+          <div id="exifMsg" class="small" style="margin-top:8px;color:var(--muted)"></div>
+        </div>
+
+        <div class="panel" id="attackerPanel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Attacker Simulator</div>
+              <div style="font-weight:700">How an attacker might see your data</div>
+            </div>
+            <div class="tag" id="attackerRiskTag">Simulated</div>
+          </div>
+
+          <div id="attackerFeed" style="margin-top:12px;display:flex;flex-direction:column;gap:12px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    const $ = id => document.getElementById(id);
+    const runBtn = $('runBtn'), clearBtn = $('clearBtn'), status = $('status');
+    const summaryCard = $('summaryCard'), detailsCard = $('detailsCard');
+    const summaryText = $('summaryText'), riskTag = $('riskTag');
+    const docCount = $('docCount'), imgCount = $('imgCount'), geoCount = $('geoCount'), userCount = $('userCount');
+    const attackerPanel = $('attackerPanel'), attackerFeed = $('attackerFeed');
+
+    function deterministicMock(...parts){
+      const s = parts.join('|') || Math.random().toString();
+      let h = 0; for(let i=0;i<s.length;i++) h = ((h<<5)-h) + s.charCodeAt(i);
+      return Math.abs(h);
+    }
+    function animateNum(el, from, to, ms=600){
+      const start = performance.now();
+      function frame(now){
+        const t = Math.min(1, (now - start)/ms);
+        el.textContent = Math.round(from + (to - from)*t);
+        if(t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    runBtn.addEventListener('click', () => {
+      const name = $('name').value.trim();
+      const email = $('email').value.trim();
+      const username = $('username').value.trim();
+      if(!name && !email && !username){
+        alert('Please enter at least one of name, email, or username.');
+        return;
+      }
+      status.textContent = 'Scanning...';
+      const seed = deterministicMock(name,email,username);
+      const docs = (seed%37)+5, imgs=(seed%10)+1, geos=(seed%6)+2, users=(seed%5)+2;
+      const score = Math.min(100, Math.round(docs*1.1 + imgs*9 + geos*6 + users*7));
+      const tag = score>70?'High':score>40?'Medium':'Low';
+
+      
+      summaryCard.style.display='block';
+      detailsCard.style.display='block';
+      attackerPanel.style.display='block';
+      animateNum(docCount,0,docs); animateNum(imgCount,0,imgs);
+      animateNum(geoCount,0,geos); animateNum(userCount,0,users);
+      riskTag.textContent=`${tag} risk (${score})`;
+      summaryText.innerHTML=`Found <strong>${docs}</strong> documents, <strong>${imgs}</strong> image matches, <strong>${geos}</strong> geotagged posts. Username reuse on <strong>${users}</strong> sites.`;
+      status.textContent=`Scan complete — ${tag} risk (${score})`;
+
+      const attackerInsights = [
+        {type:'info',text:`Attacker can link <strong>${name||'user'}</strong> with <strong>${email||'unknown email'}</strong> and username <strong>${username||'—'}</strong>.`},
+        {type:'image',text:`${imgs} matching profile or social images discovered. Reverse search possible.`},
+        {type:'location',text:`${geos} posts contained GPS data — potential home/work location exposure.`},
+        {type:'account',text:`Same username reused across ${users} platforms (forum, GitHub, social, etc).`},
+        {type:'leak',text:`Possible breach exposure — attacker might try credential stuffing or phishing.`}
+      ];
+      attackerFeed.innerHTML='';
+      attackerInsights.forEach(item=>{
+        const div=document.createElement('div');
+        div.className='result-card';
+        div.style.borderLeft=`4px solid ${item.type==='leak'?'#ef4444':item.type==='location'?'#f59e0b':'#3b82f6'}`;
+        div.innerHTML=`<div class="small muted">${item.type.toUpperCase()}</div><div>${item.text}</div>`;
+        attackerFeed.appendChild(div);
+      });
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      ['name','email','username'].forEach(id=>$(id).value='');
+      summaryCard.style.display='none';
+      detailsCard.style.display='none';
+      attackerPanel.style.display='none';
+      status.textContent='Ready';
+    });
+
+    const fileInput = $('fileInput'), thumbGrid = $('thumbGrid'), stripAllBtn = $('stripAllBtn'), clearImagesBtn = $('clearImagesBtn'), exifMsg = $('exifMsg');
+    let files = [];
+    function clearThumbs(){ files.forEach(f=>{if(f.url)URL.revokeObjectURL(f.url); if(f.strippedUrl)URL.revokeObjectURL(f.strippedUrl);}); files=[]; thumbGrid.innerHTML=''; exifMsg.textContent=''; fileInput.value='';}
+    fileInput.addEventListener('change',e=>{const sel=Array.from(e.target.files||[]); sel.forEach(f=>files.push({file:f,url:URL.createObjectURL(f),strippedUrl:null})); renderThumbs();});
+    function renderThumbs(){ thumbGrid.innerHTML=''; if(files.length===0){exifMsg.textContent='No images selected';return;} exifMsg.textContent=`${files.length} image(s) ready.`; files.forEach((entry,idx)=>{const div=document.createElement('div'); div.className='thumb'; div.innerHTML=`<img src="${entry.url}"><div class="meta">${entry.file.name}<br><small>${Math.round(entry.file.size/1024)} KB</small></div>`; const actions=document.createElement('div'); actions.className='actions'; const stripBtn=document.createElement('button'); stripBtn.className='btn'; stripBtn.textContent='Strip & Download'; stripBtn.style.padding='6px 8px'; stripBtn.addEventListener('click',()=>stripSingle(idx,stripBtn)); const removeBtn=document.createElement('button'); removeBtn.className='btn secondary'; removeBtn.textContent='Remove'; removeBtn.style.padding='6px 8px'; removeBtn.addEventListener('click',()=>{if(entry.url)URL.revokeObjectURL(entry.url);if(entry.strippedUrl)URL.revokeObjectURL(entry.strippedUrl);files.splice(idx,1);renderThumbs();}); actions.appendChild(stripBtn); actions.appendChild(removeBtn); div.appendChild(actions); thumbGrid.appendChild(div);});}
+    async function stripSingle(i,btn){const entry=files[i];btn.disabled=true;const old=btn.textContent;btn.textContent='Processing...';try{const blob=await imageToStrippedBlob(entry.file);entry.strippedUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=entry.strippedUrl;a.download='stripped-'+entry.file.name;document.body.appendChild(a);a.click();a.remove();exifMsg.textContent=`Stripped ${entry.file.name}`;}catch(e){alert(e);}finally{btn.disabled=false;btn.textContent=old;}}
+    stripAllBtn.addEventListener('click',async()=>{if(files.length===0)return alert('No images.');stripAllBtn.disabled=true;for(const f of files){const blob=await imageToStrippedBlob(f.file);f.strippedUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=f.strippedUrl;a.download='stripped-'+f.file.name;document.body.appendChild(a);a.click();a.remove();}stripAllBtn.disabled=false;exifMsg.textContent='All processed.';});
+    clearImagesBtn.addEventListener('click',()=>{if(confirm('Clear images?'))clearThumbs();});
+    async function imageToStrippedBlob(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>{URL.revokeObjectURL(url);b?res(b):rej(new Error('Failed'));},'image/jpeg',0.92);};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Load error'));};img.src=url;});}
+  </script>
+</body>
+
+</html>

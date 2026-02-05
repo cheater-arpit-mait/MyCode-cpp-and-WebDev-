@@ -1,0 +1,22 @@
+.thumbnail{
+    width: 295.5px;
+    display: block;
+}
+.searchbar{
+    font-size: 20px;
+    display: block;
+}
+
+.video-title{
+    width:300px;
+    font-weight: bold;
+}
+.video-author,.video-stats{
+    display: block;
+
+}
+.video-preview{
+    width: 300px;
+    display: inline-block;
+    vertical-align: top;
+}

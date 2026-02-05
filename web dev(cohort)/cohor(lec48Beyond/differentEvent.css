@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'helvetica neue';
+    color: white;
+    cursor: none;
+}
+html,
+body{
+    height: 100%;
+    width: 100%;
+}
+body{
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+h1{
+    font-size: 100px;
+    background-color: #333;
+    padding: 20px 40px;
+    border-radius: 15px;
+    font-family: monospace;
+}
+/* #box{
+    height: 200px;
+    width: 200px;
+    background-color: lightseagreen;
+}
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: #172227;
+}
+#cursor{
+    height: 30px;
+    position: fixed;
+    transform: translate(-50%,-50%);
+} */

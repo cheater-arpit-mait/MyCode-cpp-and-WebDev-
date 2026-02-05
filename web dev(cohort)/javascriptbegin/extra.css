@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Helvetica;
+    color: #fff;
+}
+html,
+main{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    background-color: black;
+    align-items: center;
+    justify-content: center;
+}
+button{
+    padding: 15px 30px;
+    background-color: rgb(36, 185, 235) ;
+    position: relative;
+    z-index: 9;
+}

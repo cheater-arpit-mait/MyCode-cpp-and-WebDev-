@@ -1,0 +1,93 @@
+.god{
+    background-color: rgb(200, 0, 0);
+    color: white;
+    border: none;
+    height: 36px;
+    width: 100px;
+    font-size: large;
+    font-display: bold;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: opacity 0.2s;
+    vertical-align: top;
+}
+.god:hover{
+    opacity: 0.7;
+}
+.god:active{
+    opacity: 0.5;
+}
+
+
+#zeus{
+    background-color: rgb(255, 255, 255);
+    color: rgb(70, 187, 255);
+    height: 36px;
+    width: 62px;
+    font-size: large;
+    border-color: rgb(70, 187, 255);
+    border-radius: 2px;
+    border-style: solid;
+    border-width: 2px;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: color 0.2s,background-color 0.2s;
+    vertical-align: top;
+}
+#zeus:hover{
+    color: white;
+    background-color: rgb(70, 187, 255);
+}
+#zeus:active{
+    opacity: 0.7;
+}
+
+
+
+#twitter{
+    background-color: rgb(29, 161, 242);
+    border-color: rgb(29, 161, 242);
+    height: 36px;
+    width: 75px;
+    border-radius: 18px;
+    color: white;
+    border-style: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    vertical-align: top;
+    
+}
+#uber{
+    margin-left: 8px;
+    background-color: black;
+    color: white;
+    border-color: black;
+    height: 40px;
+    width: 150px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: large;
+    transition: opacity 0.2s;
+    vertical-align: top;
+}
+#uber:hover{
+    opacity: 0.7;
+}
+
+.linkedin{
+    background-color: rgb(10, 102, 194);
+    color: rgb(255, 255, 255);
+    border-color: rgb(10, 102, 194);
+    height: 45px;
+    width: 220px;
+    border-radius: 110px;
+    font-weight: bold;
+    font-size: 15px;
+    vertical-align: top;
+    cursor: pointer;
+}
+.linkedin:hover{
+    opacity: 0.7;
+}

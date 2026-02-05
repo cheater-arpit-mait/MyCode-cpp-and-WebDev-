@@ -1,0 +1,36 @@
+body{
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-direction: column;
+}
+
+#box{
+    margin-top: 200px;
+    color: white;
+    height: 200px;
+    width: 200px;
+    background-color: rgb(0, 0, 0);
+    border: 5px solid rgb(255, 255, 255);
+    border-radius: 10px;
+}
+#button{
+    background-color: rgb(240, 60, 60);
+    border-color: rgb(240, 60, 60);
+    color: white;
+    height: 60px;
+    width: 200px;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+#button:hover{
+    cursor: pointer;
+    
+
+}
+#button:active{
+    scale: 0.95;
+}

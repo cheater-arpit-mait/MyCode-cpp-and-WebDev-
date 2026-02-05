@@ -1,0 +1,50 @@
+.video-title{
+    font-family: Arial;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+    line-height: 24px;
+    margin-bottom: 0;
+}
+#yt-logo{
+    background-color: white;
+    height: 100px;
+    width: 100px;
+    padding-bottom: 4px;
+}
+.video-info{
+    margin-top: 3px;
+    font-size: 14px;
+    font-family: arial;
+    color:rgb(96, 96, 96);
+}
+#channel-name{
+    font-size: 14px;
+    font-family: arial;
+    color:rgb(96, 96, 96);
+    margin-top: 17px;
+}
+#text{
+    font-size: 14px;
+    font-family: arial;
+    color:rgb(96, 96, 96);
+    margin-top: 16px;
+}
+#apple-logo{
+    width: 25px;
+    margin-top: 30px;
+}
+#last{
+    background-color: rgb(227, 65, 64);
+    color: white;
+    font-family: Arial;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+.underline:hover{
+    cursor: pointer;
+    text-decoration: underline;
+
+}
